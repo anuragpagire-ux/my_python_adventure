@@ -16,8 +16,8 @@ def sumeodd(No):
 
 def main():
     start_time = time.perf_counter()
-    sumeven(100000)
-    sumeodd(100000)
+    sumeven(900000000)
+    sumeodd(900000000)
     end_time = time.perf_counter()
     print(f"Time Required :{end_time-start_time:.4f}")
 

@@ -1,0 +1,40 @@
+import time
+import threading
+
+def sumeven(No):
+    print("Sumeven thread started.")
+    sum=0
+    for i in range(2,No,2):
+        sum = sum + i
+    print("some of even :",sum)  
+    
+
+def sumeodd(No):
+
+    print("Sumeodd thread started.")
+    sum=0
+    for i in range(1,No,2):
+        sum = sum + i
+    print("some of odd :",sum)  
+    
+
+def main():
+    print("Main Thread  Started. ")
+    start_time = time.perf_counter()
+
+    t1=threading.Thread(target=sumeven,args=(900000,))
+    t2=threading.Thread(target=sumeodd,args=(900000,))
+
+    t1.start()
+    t2.start()
+
+    end_time = time.perf_counter()
+
+    print(f"Time Required :{end_time-start_time:.4f}")
+    
+    print("Main Thread Terminated ")
+
+
+if __name__ == "__main__":
+    main()
+    
